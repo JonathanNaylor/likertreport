@@ -1,0 +1,73 @@
+---
+title: "Reporting Likert survey items in a dissertation"
+author: "Jonathan Naylor"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Reporting Likert survey items in a dissertation}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+This guide goes from raw survey answers to a table and sentences for a results chapter. The answers are invented and come with the package.
+
+## 1. Look at the answers
+
+```{r}
+library(likertreport)
+head(study_support, 4)
+```
+
+Write down the answer options in order, from most negative to most positive.
+
+```{r}
+agree <- c("Strongly disagree", "Disagree", "Neutral", "Agree", "Strongly agree")
+```
+
+If your survey tool exported numbers, use `levels = 1:5` and `level_names = agree`.
+
+## 2. Make the table
+
+```{r}
+result <- likert_table(
+  study_support,
+  levels = agree,
+  labels = c("The feedback on my work was clear",
+             "I had enough time to finish my assignments",
+             "I felt lost when I started my dissertation",
+             "The library helped me find good sources"),
+  digits = 0
+)
+knitr::kable(format(result))
+```
+
+Each cell shows the number of people and the percentage of those who answered. Rounded percentages may not add up to exactly 100.
+
+## 3. Write it up
+
+```{r, results = "asis"}
+cat(paste("-", likert_sentences(result)), sep = "\n")
+```
+
+Use these as a starting point. A results chapter should also say which findings matter for your research question.
+
+## 4. Save it for Word
+
+```{r, eval = FALSE}
+write_likert(result, "likert-table.doc", title = "Table 1. Views on study support")
+```
+
+## Median or mean?
+
+Answers to one Likert item are in order, but the gap between "Agree" and "Strongly agree" may not equal the gap between "Neutral" and "Agree". That is why this package reports the median and interquartile range for single items. When several items are added into one scale score, many researchers do report a mean. Follow the advice in your methods textbook or from your supervisor, and say which one you used.
+
+## Negatively worded items
+
+"I felt lost" points the other way from the other items. Report it as people answered it, but turn it round before adding items into a scale:
+
+```{r}
+turned <- reverse_items(study_support, "felt_lost", levels = agree)
+```
+
+---
+
+This package is maintained by Jonathan Naylor at [The Academic Papers UK](https://www.theacademicpapers.co.uk/).
