@@ -1,0 +1,25 @@
+Package: likertreport
+Title: Report Likert Survey Items in Tables and Sentences
+Version: 0.1.0
+Authors@R:
+    person("Jonathan", "Naylor", email = "jonathnaylor@gmail.com",
+           role = c("aut", "cre"))
+Description: Turns answers to Likert survey items into a summary table and
+    plain results sentences for a dissertation, thesis or report. Counts,
+    percentages, medians and interquartile ranges are worked out for each
+    item, missing answers are always shown, and negatively worded items can
+    be reversed. Tables can be saved for 'Microsoft Word', as Markdown or as
+    comma-separated values. Written for students and has no dependencies
+    outside base R.
+License: MIT + file LICENSE
+URL: https://www.theacademicpapers.co.uk/,
+    https://github.com/JonathanNaylor/likertreport
+BugReports: https://github.com/JonathanNaylor/likertreport/issues
+Encoding: UTF-8
+LazyData: true
+Depends: R (>= 3.6)
+Imports: stats, utils
+Suggests: knitr, rmarkdown
+VignetteBuilder: knitr
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.0
